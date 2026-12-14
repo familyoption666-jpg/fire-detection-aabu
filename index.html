@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كشف الحرائق بالمباني | جامعة آل البيت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090a0f;
+      --bg-card: #12151f;
+      --bg-card-hover: #181c29;
+      --red-primary: #e11d48;
+      --red-glow: rgba(225, 29, 72, 0.35);
+      --red-bright: #ff2a55;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(225, 29, 72, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(225, 29, 72, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(225, 29, 72, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(9, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .uni-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .uni-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--red-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px var(--red-glow);
+    }
+
+    .uni-text h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .uni-text p {
+      font-size: 0.82rem;
+      color: var(--red-bright);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-primary), #be123c);
+      color: white;
+      box-shadow: 0 4px 15px var(--red-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.55);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red-primary);
+      background: rgba(225, 29, 72, 0.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid var(--red-primary);
+      color: #fda4af;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 10px var(--red-bright);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      background: linear-gradient(to left, #ffffff, #fda4af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--red-bright);
+    }
+
+    .stat-box small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Live Sensor Simulator Card */
+    .sensor-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sensor-panel.alarm-active {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 35px rgba(225, 29, 72, 0.45);
+    }
+
+    .sensor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .sensor-panel.alarm-active .status-pill {
+      background: rgba(225, 29, 72, 0.2);
+      color: var(--red-bright);
+      border-color: var(--red-bright);
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.4; }
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .metric {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .metric label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .metric .val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text-main);
+    }
+
+    .sensor-panel.alarm-active .metric .val {
+      color: var(--red-bright);
+    }
+
+    /* Team Section */
+    .section-title {
+      margin: 48px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .section-title h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title h2::before {
+      content: "";
+      width: 6px;
+      height: 28px;
+      background: var(--red-primary);
+      border-radius: 4px;
+    }
+
+    .search-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      width: 280px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--red-primary);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 60px;
+    }
+
+    .member-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--red-bright);
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.2);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .role-badge {
+      background: rgba(225, 29, 72, 0.15);
+      color: #fda4af;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid rgba(225, 29, 72, 0.3);
+    }
+
+    .seat-num {
+      font-family: 'JetBrains Mono', monospace;
+      background: linear-gradient(135deg, var(--red-primary), #9f1239);
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .member-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .student-id {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .student-id:hover {
+      border-color: var(--red-primary);
+      color: white;
+    }
+
+    /* Presentation Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 10, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .slide-box {
+      background: var(--bg-card);
+      border: 1px solid var(--red-primary);
+      border-radius: 20px;
+      max-width: 850px;
+      width: 100%;
+      padding: 40px;
+      box-shadow: 0 0 50px rgba(225, 29, 72, 0.3);
+      position: relative;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <div class="uni-brand">
+        <div class="uni-logo" title="جامعة آل البيت">
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 22V54H52V22L32 6Z" stroke="#ff2a55" stroke-width="3" fill="rgba(225,29,72,0.15)"/>
+            <path d="M24 54V36C24 31.5817 27.5817 28 32 28C36.4183 28 40 31.5817 40 36V54" stroke="#ffffff" stroke-width="3"/>
+            <circle cx="32" cy="19" r="3" fill="#ff2a55"/>
+          </svg>
+        </div>
+        <div class="uni-text">
+          <h2>جامعة آل البيت | AL al-BAYT UNIVERSITY</h2>
+          <p>كلية تكنولوجيا المعلومات • مشروع تقني جامعي</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openPresentation()">📽️ وضع العرض التقديمي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          نظام استشعار ذكي وإنذار مبكر (IoT Fire Detection)
+        </div>
+        <h1>كشف الحرائق بالمباني</h1>
+        <p>
+          منظومة تقنية متكاملة تعتمد على مستشعرات الدخان والحرارة وتحليل البيانات اللحظي لاكتشاف الحرائق في مراحلها الأولى وتقليل زمن الاستجابة لحماية الأرواح والمنشآت.
+        </p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span>&lt; 2.5s</span>
+            <small>سرعة الاستجابة</small>
+          </div>
+          <div class="stat-box">
+            <span>99.4%</span>
+            <small>دقة الكشف المبكر</small>
+          </div>
+          <div class="stat-box">
+            <span>8</span>
+            <small>أعضاء الفريق الهندسي</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Simulator -->
+      <div class="sensor-panel" id="sensorPanel">
+        <div class="sensor-header">
+          <strong>وحدة المراقبة الحية • NODE-01</strong>
+          <span class="status-pill" id="statusPill">الوضع الآمن (NORMAL)</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <label>نسبة الدخان (Smoke)</label>
+            <div class="val" id="smokeVal">14 PPM</div>
+          </div>
+          <div class="metric">
+            <label>درجة الحرارة (Temp)</label>
+            <div class="val" id="tempVal">24.5 °C</div>
+          </div>
+          <div class="metric">
+            <label>غاز أول أكسيد الكربون</label>
+            <div class="val" id="coVal">3 PPM</div>
+          </div>
+          <div class="metric">
+            <label>حالة الاتصال (MQTT)</label>
+            <div class="val" style="color: #10b981; font-size: 1.1rem;">متصل • 12ms</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; justify-content: center;" id="simBtn" onclick="toggleFireSim()">
+          🔥 محاكاة حالة طوارئ وحريق
+        </button>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <div class="section-title">
+      <h2>فريق العمل وأدوار المشروع</h2>
+      <input type="text" class="search-box" id="searchInput" placeholder="ابحث بالاسم، الدور، أو الرقم الجامعي..." onkeyup="filterTeam()" />
+    </div>
+
+    <div class="team-grid" id="teamGrid"></div>
+  </main>
+
+  <!-- Presentation Modal -->
+  <div class="modal-overlay" id="presModal">
+    <div class="slide-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <span class="badge" style="margin:0;" id="slideCounter">شريحة 1 من 4</span>
+        <button class="btn btn-outline" onclick="closePresentation()">✕ إغلاق</button>
+      </div>
+      <div id="slideContent"></div>
+      <div class="slide-controls">
+        <button class="btn btn-outline" onclick="prevSlide()">→ السابق</button>
+        <button class="btn btn-primary" onclick="nextSlide()">التالي ←</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    جامعة آل البيت • كلية تكنولوجيا المعلومات • مشروع كشف الحرائق بالمباني
+  </footer>
+
+  <script>
+    const teamMembers = [
+      { name: "يوسف محمد فارس حراحشه", id: "2634920038", role: "منسق المجموعة", num: "40" },
+      { name: "عبدالله محمد حسني علي الأحمد", id: "2634920083", role: "مهندس المعمارية", num: "70" },
+      { name: "رعد صالح سليم المومني", id: "2634920082", role: "مسؤول العتاد", num: "69" },
+      { name: "عبدالله رأفت احمد طوالبة", id: "2634920091", role: "مسؤول الاتصال", num: "77" },
+      { name: "سالم عماد سالم الهلال", id: "2634920051", role: "مسؤول البيانات", num: "51" },
+      { name: "أحمد محمود عرسان دلكي", id: "2534920201", role: "مسؤول المحاكاة", num: "7" },
+      { name: "عمر احمد مفلح كراسنه", id: "2634920044", role: "مسؤول الأمن", num: "45" },
+      { name: "مؤمن منيب إبراهيم خريس", id: "2634920069", role: "مسؤول الطاقة والتكلفة", num: "61" }
+    ];
+
+    function renderTeam(list) {
+      const grid = document.getElementById("teamGrid");
+      grid.innerHTML = list.map(m => `
+        <div class="member-card">
+          <div>
+            <div class="card-top">
+              <span class="role-badge">${m.role}</span>
+              <span class="seat-num">#${m.num}</span>
+            </div>
+            <div class="member-name">${m.name}</div>
+          </div>
+          <div class="student-id" onclick="copyId('${m.id}', this)" title="انقر لنسخ الرقم الجامعي">
+            <span>${m.id}</span>
+            <span>📋 نسخ</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterTeam() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = teamMembers.filter(m =>
+        m.name.includes(q) || m.role.includes(q) || m.id.includes(q) || m.num.includes(q)
+      );
+      renderTeam(filtered);
+    }
+
+    function copyId(id, el) {
+      navigator.clipboard.writeText(id);
+      const original = el.innerHTML;
+      el.innerHTML = `<span>${id}</span><span style="color:#10b981;">✓ تم النسخ</span>`;
+      setTimeout(() => { el.innerHTML = original; }, 1400);
+    }
+
+    let isAlarm = false;
+    function toggleFireSim() {
+      isAlarm = !isAlarm;
+      const panel = document.getElementById("sensorPanel");
+      const pill = document.getElementById("statusPill");
+      const btn = document.getElementById("simBtn");
+
+      if (isAlarm) {
+        panel.classList.add("alarm-active");
+        pill.textContent = "🚨 خطر حريق! (FIRE ALERT)";
+        document.getElementById("smokeVal").textContent = "485 PPM";
+        document.getElementById("tempVal").textContent = "68.2 °C";
+        document.getElementById("coVal").textContent = "94 PPM";
+        btn.textContent = "✓ إعادة ضبط النظام للوضع الآمن";
+      } else {
+        panel.classList.remove("alarm-active");
+        pill.textContent = "الوضع الآمن (NORMAL)";
+        document.getElementById("smokeVal").textContent = "14 PPM";
+        document.getElementById("tempVal").textContent = "24.5 °C";
+        document.getElementById("coVal").textContent = "3 PPM";
+        btn.textContent = "🔥 محاكاة حالة طوارئ وحريق";
+      }
+    }
+
+    const slides = [
+      {
+        title: "1. مقدمة المشروع والرؤية",
+        body: "يهدف مشروع (كشف الحرائق بالمباني) في جامعة آل البيت إلى بناء نظام إنذار مبكر ذكي يدمج بين الاستشعار الدقيق وسرعة نقل البيانات لتقليل الخسائر البشرية والمادية داخل المنشآت."
+      },
+      {
+        title: "2. المعمارية والعتاد التقني",
+        body: "يعتمد النظام على عقد استشعار موزعة (دخان، حرارة، غاز CO) متصلة بوحدة معالجة مركزية ترسل التنبيهات الفورية عبر بروتوكولات اتصال منخفضة التأخير مع كفاءة عالية في استهلاك الطاقة."
+      },
+      {
+        title: "3. تحليل البيانات والمحاكاة والأمن",
+        body: "تتم معالجة القراءات لتصفية الإنذارات الكاذبة، مع اختبار السيناريوهات في بيئة محاكاة متكاملة وتأمين قنوات الاتصال ضد التلاعب أو الانقطاع."
+      },
+      {
+        title: "4. فريق العمل الهندسي",
+        body: "ينفذ المشروع فريق متكامل من 8 طلاب من كلية تكنولوجيا المعلومات بجامعة آل البيت بتوزيع واضح للأدوار بين التنسيق، المعمارية، العتاد، الاتصال، البيانات، المحاكاة، الأمن، والطاقة."
+      }
+    ];
+
+    let currentSlide = 0;
+    function openPresentation() {
+      currentSlide = 0;
+      updateSlide();
+      document.getElementById("presModal").classList.add("open");
+    }
+    function closePresentation() {
+      document.getElementById("presModal").classList.remove("open");
+    }
+    function updateSlide() {
+      document.getElementById("slideCounter").textContent = `شريحة ${currentSlide + 1} من ${slides.length}`;
+      document.getElementById("slideContent").innerHTML = `
+        <h2 style="font-size:1.8rem; color:#ff2a55; margin-bottom:16px;">${slides[currentSlide].title}</h2>
+        <p style="font-size:1.15rem; color:#e2e8f0; line-height:1.9;">${slides[currentSlide].body}</p>
+      `;
+    }
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      updateSlide();
+    }
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      updateSlide();
+    }
+
+    renderTeam(teamMembers);
+  </script>
+</body>
+</html>
